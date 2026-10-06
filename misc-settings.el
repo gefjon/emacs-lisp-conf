@@ -190,7 +190,10 @@
   ;; > since each prepends itself to various hooks.
   :hook (after-init . envrc-global-mode)
   :bind (("C-c e" . envrc-command-map))
-  :config (setf envrc-async 2.0))
+  ;; Must use `envrc-async', or else `envrc-reload' fails.
+  ;; This sucks, as it makes LSP init fail.
+  ;; https://github.com/purcell/envrc/issues/143
+  :config (setf envrc-async t))
 
 (use-package jq-mode
   :ensure t
