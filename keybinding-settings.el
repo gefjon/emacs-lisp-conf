@@ -19,7 +19,7 @@
 ;;; C-x C-f counsel-find-file
 ;;; C-h f counsel-describe-function
 ;;; C-h v counsel-describe-variable
-;;; C-c k counsel-ag
+;;; C-c k counsel-rg
 ;;; C-c C-r ivy-resume
 ;;; C-c C-f find-file
 (use-package ivy
@@ -36,7 +36,7 @@
          ("C-x C-f" . counsel-find-file)
          ("C-h f" . counsel-describe-function)
          ("C-h v" . counsel-describe-variable)
-         ("C-c k" . counsel-ag)
+         ("C-c k" . counsel-rg)
          ("C-c C-r" . ivy-resume)))
 
 ;;;; use M- to kill sexps
