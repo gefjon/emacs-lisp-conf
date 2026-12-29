@@ -182,6 +182,14 @@ Go to indentation otherwise"
   :demand t
   :config
   (add-to-list 'sp-lisp-modes 'sly-mrepl-mode)
+  ;; Keep smartparens (and especially strict mode) out of the active
+  ;; minibuffer. Strict mode's `[remap delete-backward-char]' in a minor
+  ;; mode map beats ivy's identical remap in the minibuffer's local map,
+  ;; so DEL ran `sp-backward-delete-char' instead of
+  ;; `ivy-backward-delete-char', breaking "DEL deletes the previous path
+  ;; segment" in `counsel-find-file' (and signalling "Text is read-only"
+  ;; against the prompt).
+  (add-to-list 'sp-ignore-modes-list 'minibuffer-mode)
   (require 'smartparens-config)
   (smartparens-global-mode 1)
   (smartparens-global-strict-mode 1)
